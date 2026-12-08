@@ -375,7 +375,7 @@
     holder.position.set(-ctr.x * sc, baseY, -ctr.z * sc);
     holder.add(model); pivot.add(holder);
     var shadow = new T.Mesh(new T.PlaneGeometry(1, 1),
-      new T.MeshBasicMaterial({ map: shadowTex(), transparent: true, opacity: 0.55, depthWrite: false }));
+      new T.MeshBasicMaterial({ map: shadowTex(), transparent: true, opacity: 0.3, depthWrite: false }));
     shadow.rotation.x = -Math.PI / 2; shadow.renderOrder = -1;
     shadow.scale.set(size.x * sc * 1.3, size.z * sc * 1.3, 1);
     shadow.position.y = Math.max(-2.3, -size.y * sc / 2 - 0.45); pivot.add(shadow); // weicher Schatten statt Bodenraster

@@ -5,150 +5,201 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jones Rahimi – Maschinenbauingenieur</title>
 <meta name="description" content="Portfolio von Jones Rahimi: Maschinenbauingenieur mit Schwerpunkt Prozessoptimierung, Produktionstechnik und Operational Excellence.">
-<meta name="theme-color" content="#f6f5f1">
+<meta name="theme-color" content="#f2f1ee">
 <script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}var q=new URLSearchParams(location.search).get('lang');l=q||l||'de';document.documentElement.lang=l==='en'?'en':'de'})()</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Inter Tight";src:url("assets/fonts/InterTight-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{
-  --bg:#f6f5f1; --card:#ffffff; --ink:#111113; --text:#2b2b2f; --muted:#6e6e73; --line:rgba(17,17,19,.10); --line2:rgba(17,17,19,.18);
-  --maxw:1120px; --gut:clamp(20px,4vw,40px);
-  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Tight","Helvetica Neue",Arial,sans-serif;
-  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --bg:#f2f1ee; --surface:#e8e7e3; --ink:#141413; --text:#2a2a28; --muted:#6d6c67; --line:rgba(20,20,19,.14);
+  --max:1440px; --gut:clamp(16px,3vw,40px); --sec:clamp(96px,13vw,190px);
+  --font:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
 html[lang="de"] .en,html[lang="en"] .de{display:none!important}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font);font-feature-settings:"ss01","cv11";-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-wrap:break-word}
+::selection{background:var(--ink);color:var(--bg)}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:var(--display);color:var(--ink);line-height:1.06;margin:0;letter-spacing:-.028em;font-weight:600}
+h1,h2,h3,h4{margin:0;font-weight:500;letter-spacing:-.03em;line-height:1}
 p{margin:0}
 ul{margin:0;padding:0;list-style:none}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
-.eyebrow{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.eyebrow,.label{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.g12{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
 
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.scrolled .nav{background:rgba(246,245,241,.78);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
-.brand{font:600 16px var(--display);color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
-.nav nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+/* Header */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
+.scrolled .nav{background:rgba(242,241,238,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:64px}
+.brand{font-weight:650;font-size:15px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.nav nav{display:flex;gap:28px;margin-left:auto;overflow-x:auto;scrollbar-width:none;font-size:14px}
 .nav nav::-webkit-scrollbar{display:none}
-.nav nav a{padding:7px 12px;border-radius:999px;font-size:14px;color:var(--muted);white-space:nowrap;transition:color .2s}
-.nav nav a:hover,.nav nav a.active{color:var(--ink)}
-.lang-sw{display:flex;flex:none;padding:3px;border-radius:999px;background:rgba(17,17,19,.06)}
-.lang-sw button{font:600 12px var(--body);color:var(--muted);background:none;border:0;border-radius:999px;padding:5px 10px;cursor:pointer;letter-spacing:.02em}
-.lang-sw button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.nav nav a{position:relative;white-space:nowrap;padding:4px 0}
+.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav nav a:hover::after,.nav nav a.active::after{transform:scaleX(1)}
+.lang-sw{display:flex;align-items:center;gap:2px;flex:none;font-size:13px}
+.lang-sw button{font:500 13px var(--font);letter-spacing:.06em;color:var(--muted);background:none;border:0;padding:4px 5px;cursor:pointer}
+.lang-sw button+button::before{content:"/";color:var(--line);margin-right:7px;pointer-events:none}
+.lang-sw button[aria-pressed="true"]{color:var(--ink)}
 
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:500;font-size:16px;color:var(--ink);border:1px solid var(--line2);transition:background .2s,border-color .2s,color .2s}
-.btn:hover{border-color:var(--ink)}
-.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.primary:hover{background:#2c2c30}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 24px;border-radius:999px;font-size:14px;font-weight:500;border:1px solid var(--ink);color:var(--ink);transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.primary:hover{background:transparent;color:var(--ink)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
 
-.hero{min-height:100svh;display:flex;align-items:center;padding:104px 0 56px}
-.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(32px,6vw,88px);align-items:center}
-.hero h1{font-size:clamp(56px,9.6vw,132px);font-weight:600;margin:16px 0 22px;letter-spacing:-.05em;line-height:.96}
-.role{font:500 clamp(19px,2.1vw,25px)/1.3 var(--display);color:var(--ink);letter-spacing:-.015em}
-.lede{color:var(--muted);max-width:52ch;margin-top:12px;font-size:18px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.portrait{position:relative;justify-self:end;width:min(100%,380px);margin:0}
-.portrait img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 18%;border-radius:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.28)}
-.portrait figcaption{margin-top:14px;font-size:14px;color:var(--muted);text-align:center}
-.portrait figcaption i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#30b455;margin-right:8px;vertical-align:1px}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px;margin-top:clamp(44px,6vw,80px);padding-top:28px;border-top:1px solid var(--line)}
-.fact b{display:block;font:600 clamp(26px,3vw,36px)/1.05 var(--display);color:var(--ink);letter-spacing:-.03em}
-.fact>span{display:block;margin-top:8px;color:var(--muted);font-size:14.5px;line-height:1.4}
+/* Hero */
+.hero{padding:clamp(110px,14vw,170px) 0 0}
+.hero-top{align-items:end}
+.hero h1{grid-column:1/span 8;font-size:clamp(60px,13.4vw,214px);line-height:.84;font-weight:600;letter-spacing:-.06em;text-transform:uppercase}
+.hero h1 span{display:block}
+.hero h1 .thin{font-weight:300}
+.portrait{grid-column:10/span 3;margin:0}
+.portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.05);transition:filter .8s var(--ease)}
+.portrait:hover img{filter:none}
+.portrait figcaption{margin-top:10px}
+.hero-meta{margin-top:clamp(32px,5vw,64px);padding-top:20px;border-top:1px solid var(--line);align-items:start}
+.hero-meta .eyebrow{grid-column:span 3}
+.hero-meta .lede{grid-column:5/span 6;font-size:clamp(20px,2.1vw,30px);line-height:1.2;letter-spacing:-.02em}
+.hero-meta .lede em{font-style:normal;color:var(--muted)}
+.hero-meta .hero-actions{grid-column:5/span 8;margin-top:28px}
+.facts{margin-top:clamp(56px,8vw,110px);grid-template-columns:repeat(4,1fr)}
+.fact{border-top:1px solid var(--ink);padding-top:14px}
+.fact b{display:block;font-size:clamp(26px,2.6vw,40px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.fact>span{display:block;margin-top:10px;color:var(--muted);font-size:14px;max-width:26ch}
 
-section{padding:clamp(80px,11vw,150px) 0}
-.sec-head{margin-bottom:clamp(36px,5vw,72px);max-width:760px}
-.sec-head h2{font-size:clamp(38px,5.6vw,68px);margin:10px 0 16px;letter-spacing:-.04em}
-.sec-head p:not(.eyebrow){color:var(--muted);font-size:19px}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+/* Sections */
+section{padding-top:var(--sec)}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:16px 24px;padding-top:20px;border-top:1px solid var(--line);margin-bottom:clamp(40px,6vw,88px)}
+.sec-head .eyebrow{grid-column:span 3}
+.sec-head h2{grid-column:5/span 8;font-size:clamp(34px,4.8vw,76px);letter-spacing:-.045em}
+.sec-head p:not(.eyebrow){grid-column:5/span 6;color:var(--muted);font-size:17px;line-height:1.5}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 
-.station{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(36px,5vw,72px) 0}
-.station:nth-of-type(even) .stage{order:-1}
-.station h3{font-size:clamp(32px,4.2vw,52px);margin:10px 0 8px;letter-spacing:-.035em}
-.station .pos{font:500 18px/1.35 var(--display);color:var(--ink);letter-spacing:-.01em}
-.station .focus{color:var(--muted);margin:12px 0 20px}
-.bul li{position:relative;padding:6px 0 6px 20px;font-size:16px;line-height:1.55}
-.bul li::before{content:"";position:absolute;left:0;top:18px;width:9px;height:1px;background:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.tags>span{padding:5px 12px;border-radius:999px;background:rgba(17,17,19,.055);font-size:13px;font-weight:500;color:var(--text)}
-.stage{position:relative;width:100%;margin:0}
-.stage canvas{display:block;width:100%;aspect-ratio:1/1;max-height:560px;cursor:grab;touch-action:pan-y}
+/* Stations */
+#erfahrung .wrap{counter-reset:st}
+.station{counter-increment:st;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center;padding:clamp(40px,5vw,72px) 0;border-top:1px solid var(--line)}
+.station>div{grid-column:1/span 5}
+.station .stage{grid-column:6/span 7}
+.station>div::before{content:counter(st,decimal-leading-zero);display:block;font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--muted);margin-bottom:28px}
+.station h3{font-size:clamp(34px,4vw,60px);letter-spacing:-.045em;margin:10px 0 14px}
+.station .pos{font-size:17px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
+.station .focus{color:var(--muted);margin:10px 0 22px;font-size:15.5px;line-height:1.5}
+.bul li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--text)}
+.bul li:last-child{border-bottom:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:4px 0;margin-top:18px;font-size:13px;color:var(--muted)}
+.tags>span:not(:last-child)::after{content:"/";margin:0 9px;color:var(--line)}
+.stage{position:relative;margin:0}
+.stage canvas{display:block;width:100%;aspect-ratio:7/6;max-height:620px;cursor:grab;touch-action:pan-y}
 .stage.is-dragging canvas{cursor:grabbing}
-.stage figcaption{text-align:center;font-size:13.5px;color:var(--muted);margin-top:-6px;padding:0 12px}
+.stage figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.stage figcaption::after{content:"↻ Drag";flex:none;letter-spacing:.08em;text-transform:uppercase;font-size:11px;font-weight:500}
+html[lang="de"] .stage figcaption::after{content:"↻ Ziehen"}
 .stage.no-webgl canvas{display:none}
-.stage.no-webgl::before{content:"3D";display:grid;place-items:center;aspect-ratio:1/1;color:var(--muted)}
 
-.feature{display:grid;grid-template-columns:1.1fr .9fr;border-radius:28px;overflow:hidden;background:var(--card)}
-.feature>div{padding:clamp(26px,3.6vw,48px)}
-.feature .side{border-left:1px solid var(--line)}
-.feature h3{font-size:clamp(28px,3.4vw,40px);margin:10px 0 14px}
-.kv{display:grid;gap:24px;align-content:start}
-.kv h4{margin:0 0 6px;font:600 14px var(--body);color:var(--ink)}
-.kv p,.kv li{font-size:16px}
-.kv li{padding:3px 0 3px 20px;position:relative}
-.kv li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:1px;background:var(--muted)}
-.pending{display:inline-block;padding:10px 18px;border:1px dashed var(--line2);border-radius:999px;color:var(--muted);font-size:14px;margin-top:24px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
-.card{padding:28px;border-radius:24px;background:var(--card)}
-.card h3{font-size:22px;margin:8px 0 10px;letter-spacing:-.02em;line-height:1.15}
-.card p{font-size:15.5px}
-.card p.eyebrow{font-size:13.5px}
-.edu{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.edu .card h3{font-size:26px}
-.edu .thesis{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.skills .card h3{margin-top:0}
-.skills .card .tags{margin-top:14px}
-.skills .ai{grid-column:1/-1}
-.extra{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;margin-top:18px}
-.lang li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+/* Projects */
+.feature{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding-top:20px;border-top:1px solid var(--ink)}
+.feature>div:first-child{grid-column:1/span 6}
+.feature .side{grid-column:8/span 5}
+.feature h3{font-size:clamp(30px,3.4vw,52px);letter-spacing:-.045em;margin:14px 0 18px}
+.feature p{color:var(--text);font-size:16px}
+.kv{display:grid;gap:0;align-content:start}
+.kv>div{padding:16px 0;border-top:1px solid var(--line)}
+.kv h4{margin:0 0 8px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kv p,.kv li{font-size:15.5px}
+.kv li+li{margin-top:4px}
+.pending{display:inline-block;margin-top:28px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px dashed var(--muted);padding-bottom:2px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(56px,7vw,96px)}
+.card{border-top:1px solid var(--line);padding-top:16px}
+.card h3{font-size:clamp(20px,1.8vw,26px);letter-spacing:-.025em;line-height:1.1;margin:22px 0 12px}
+.card p{font-size:15px;color:var(--muted)}
+.card p.eyebrow{color:var(--muted)}
+
+/* Education */
+.edu{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.edu .card h3{font-size:clamp(24px,2.4vw,36px);letter-spacing:-.035em}
+.edu .card>p:not(.eyebrow){color:var(--text)}
+.edu .thesis{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)!important}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.skills .card{border-top:0;padding:24px 24px 32px 0;border-right:1px solid var(--line)}
+.skills .card:nth-child(3n+2),.skills .card:nth-child(3n){padding-left:24px}
+.skills .card:nth-child(3n){border-right:0}
+.skills .card:nth-child(n+4){border-top:1px solid var(--line)}
+.skills .card h3{margin:0 0 14px;font-size:clamp(20px,1.8vw,26px)}
+.skills .tags{margin-top:0;font-size:14px;color:var(--text)}
+.skills .ai{grid-column:1/-1;border-right:0;padding-left:0!important;display:grid;grid-template-columns:repeat(12,1fr);gap:8px 24px;align-items:start}
+.skills .ai h3{grid-column:span 4}
+.skills .ai p{grid-column:5/span 8;color:var(--muted);font-size:15px}
+.skills .ai .tags{grid-column:5/span 8}
+.extra{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:clamp(56px,7vw,96px)}
+.extra .card:first-child{grid-column:span 4}
+.extra .card:last-child{grid-column:6/span 7}
+.lang li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .lang li:last-child{border:0}
 .lang li>span:last-child{color:var(--muted);white-space:nowrap}
-.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.doc{display:flex;flex-direction:column;gap:6px;padding:28px;border-radius:24px;background:var(--card);transition:transform .3s,box-shadow .3s}
-.doc:hover{transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(0,0,0,.3)}
-.doc b{font:600 22px var(--display);color:var(--ink);letter-spacing:-.02em}
-.doc>span{color:var(--muted);font-size:15px}
-.doc em{font-style:normal;margin-top:22px;color:var(--ink);font-weight:500;font-size:15px}
-.contact{text-align:center}
-.contact h2{font-size:clamp(44px,7.4vw,100px);letter-spacing:-.05em;margin-top:12px}
-.contact p:not(.eyebrow){color:var(--muted);max-width:50ch;margin:20px auto 32px;font-size:19px}
-.contact .hero-actions{justify-content:center;margin-top:0}
-footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-dialog#pdf{width:min(980px,94vw);height:90vh;padding:0;border:0;border-radius:20px;background:var(--card);color:var(--text);overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
-dialog#pdf::backdrop{background:rgba(20,20,22,.45);backdrop-filter:blur(6px)}
-.pdf-bar{display:flex;align-items:center;gap:12px;height:54px;padding:0 16px;border-bottom:1px solid var(--line)}
-.pdf-title{font:600 15px var(--display);color:var(--ink);margin-right:auto}
-.pdf-bar a,.pdf-bar button{font:500 13.5px var(--body);color:var(--ink);background:none;border:1px solid var(--line2);border-radius:999px;padding:7px 14px;cursor:pointer}
+/* Documents */
+.docs{display:grid;grid-template-columns:1fr;border-top:1px solid var(--ink)}
+.doc{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease)}
+.doc b{grid-column:1/span 6;font-size:clamp(24px,3vw,44px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.doc>span{grid-column:7/span 4;color:var(--muted);font-size:14px}
+.doc em{grid-column:11/span 2;justify-self:end;font-style:normal;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.doc:hover{padding-left:14px}
+
+/* Contact */
+.contact{background:var(--surface);margin-top:var(--sec);padding:clamp(72px,10vw,140px) 0 clamp(56px,8vw,100px)}
+.contact h2{margin:16px 0 clamp(36px,5vw,64px);font-size:clamp(52px,10vw,170px);line-height:.86;font-weight:600;letter-spacing:-.06em;text-transform:uppercase}
+.contact p:not(.eyebrow){color:var(--muted);max-width:44ch;margin-bottom:28px;font-size:17px}
+footer{background:var(--surface);padding:0 0 32px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line)}
+
+dialog#pdf{width:min(980px,94vw);height:90vh;padding:0;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);overflow:hidden}
+dialog#pdf::backdrop{background:rgba(20,20,19,.55);backdrop-filter:blur(6px)}
+.pdf-bar{display:flex;align-items:center;gap:20px;height:54px;padding:0 20px;border-bottom:1px solid var(--line);font-size:13px}
+.pdf-title{font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-right:auto}
+.pdf-bar a,.pdf-bar button{font:500 13px var(--font);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:2px 0;cursor:pointer}
 dialog#pdf iframe{width:100%;height:calc(100% - 54px);border:0;background:#fff}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 
 @media (max-width:960px){
-  .hero-grid{grid-template-columns:1fr}
-  .portrait{justify-self:start;width:min(72%,320px);order:-1}
-  .portrait figcaption{text-align:left}
-  .facts{grid-template-columns:repeat(2,1fr);gap:28px 32px}
-  .station{grid-template-columns:1fr}
-  .station:nth-of-type(even) .stage{order:0}
-  .stage canvas{max-height:440px}
-  .feature{grid-template-columns:1fr}
-  .feature .side{border-left:0;border-top:1px solid var(--line)}
-  .skills,.docs{grid-template-columns:1fr 1fr}
-  .cards,.extra{grid-template-columns:1fr}
+  .station>div,.station .stage{grid-column:1/-1}
+  .station .stage{order:-1}
+  .feature>div:first-child,.feature .side{grid-column:1/-1}
+  .cards{grid-template-columns:1fr}
+  .extra .card:first-child,.extra .card:last-child{grid-column:1/-1}
 }
-@media (max-width:640px){
+@media (min-width:761px) and (max-width:960px){
+  .skills{grid-template-columns:1fr 1fr}
+  .skills .card{padding-left:0!important;padding-right:20px}
+  .skills .card:nth-child(n){border-right:0;border-top:1px solid var(--line)}
+  .skills .card:nth-child(2n+1):not(.ai){border-right:1px solid var(--line)}
+  .skills .card:nth-child(2n):not(.ai){padding-left:20px!important}
+  .skills .card:nth-child(-n+2){border-top:0}
+}
+@media (max-width:760px){
+  .g12,.sec-head,.hero-meta{grid-template-columns:1fr;gap:16px}
+  .g12>*,.sec-head>*,.hero-meta>*{grid-column:auto!important}
+  .hero-top{gap:28px}
+  .portrait{width:min(62%,260px)}
+  .facts{grid-template-columns:1fr 1fr;gap:28px 20px}
   .brand{display:none}
-  .nav nav{margin-left:-10px}
-  .nav .wrap{gap:10px}
-  .edu,.skills,.docs{grid-template-columns:1fr}
-  .hero{padding-top:88px}
-  .portrait{width:min(58%,240px)}
+  .nav .wrap{gap:16px}
+  .nav nav{margin-left:0;gap:18px}
+  .edu,.skills{grid-template-columns:1fr}
+  .skills .card{border-right:0!important;padding:20px 0 24px!important;border-top:1px solid var(--line)!important}
+  .skills .card:first-child{border-top:0!important}
+  .skills .ai{display:block}
+  .skills .ai p{margin-bottom:12px}
+  .doc{grid-template-columns:1fr auto;gap:6px 16px}
+  .doc b{grid-column:1}.doc>span{grid-column:1;grid-row:2}.doc em{grid-column:2;grid-row:1/span 2;align-self:center}
+  li,.station .pos,.station .focus{-webkit-hyphens:auto;hyphens:auto}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
 </style>
@@ -174,24 +225,23 @@ dialog#pdf iframe{width:100%;height:calc(100% - 54px);border:0;background:#fff}
 <main>
 <section class="hero" id="start">
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <p class="eyebrow">Portfolio · Hamburg</p>
-        <h1>Jones<br>Rahimi</h1>
-        <p class="role"><span class="de">Maschinenbauingenieur · B.Sc., M.Sc. 01/2027</span><span class="en">Mechanical Engineer · B.Sc., M.Sc. expected 01/2027</span></p>
-        <p class="lede"><span class="de">Prozessoptimierung, Produktionstechnik und Operational Excellence. Knapp drei Jahre Industriepraxis bei Lufthansa Technik, Philips und Abbott.</span><span class="en">Process optimization, production engineering and operational excellence. Almost three years of industry experience at Lufthansa Technik, Philips and Abbott.</span></p>
-        <div class="hero-actions">
+    <div class="hero-top g12">
+      <h1><span>Jones</span><span class="thin">Rahimi</span></h1>
+      <figure class="portrait">
+        <img src="assets/portrait.jpg" alt="Jones Rahimi" width="605" height="807">
+        <figcaption class="eyebrow"><span class="de">Verfügbar ab 1. Februar 2027</span><span class="en">Available from 1 February 2027</span></figcaption>
+      </figure>
+    </div>
+    <div class="hero-meta g12">
+      <p class="eyebrow">Portfolio — Hamburg<br><span class="de">Maschinenbauingenieur</span><span class="en">Mechanical Engineer</span><br>B.Sc. · M.Sc. 01/2027</p>
+      <p class="lede"><span class="de">Prozessoptimierung, Produktionstechnik und Operational Excellence. <em>Knapp drei Jahre Industriepraxis bei Lufthansa Technik, Philips und Abbott.</em></span><span class="en">Process optimization, production engineering and operational excellence. <em>Almost three years of industry experience at Lufthansa Technik, Philips and Abbott.</em></span></p>
+      <div class="hero-actions">
           <a class="btn primary de" href="docs/Jones_Rahimi_Lebenslauf.pdf" target="_blank" rel="noopener" data-pdf="Lebenslauf">Lebenslauf ansehen</a>
           <a class="btn primary en" href="docs/Jones_Rahimi_CV_English.pdf" target="_blank" rel="noopener" data-pdf="CV">View CV</a>
           <a class="btn" href="#erfahrung"><span class="de">Stationen in 3D</span><span class="en">Career in 3D</span></a>
         </div>
-      </div>
-      <figure class="portrait">
-        <img src="assets/portrait.jpg" alt="Jones Rahimi" width="605" height="807">
-        <figcaption><i></i><span class="de">Verfügbar ab 1. Februar 2027</span><span class="en">Available from 1 February 2027</span></figcaption>
-      </figure>
     </div>
-    <div class="facts">
+    <div class="facts g12">
       <div class="fact"><b><span class="de">~3 Jahre</span><span class="en">~3 years</span></b><span><span class="de">Industriepraxis in Fertigung, Instandhaltung und Qualität</span><span class="en">Industry experience in manufacturing, maintenance and quality</span></span></div>
       <div class="fact"><b><span class="de">3 Konzerne</span><span class="en">3 corporations</span></b><span>Lufthansa Technik, Philips, Abbott</span></div>
       <div class="fact"><b>M.Sc. 01/2027</b><span><span class="de">Produktionstechnik und -management, HAW Hamburg</span><span class="en">Production Engineering and Management, HAW Hamburg</span></span></div>
@@ -203,7 +253,7 @@ dialog#pdf iframe{width:100%;height:calc(100% - 54px);border:0;background:#fff}
 <section id="erfahrung">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="eyebrow"><span class="de">Berufserfahrung</span><span class="en">Professional Experience</span></p>
+      <p class="eyebrow"><span class="de">01 — Berufserfahrung</span><span class="en">01 — Professional Experience</span></p>
       <h2><span class="de">Fünf Stationen, fünf Branchen.</span><span class="en">Five roles, five industries.</span></h2>
       <p><span class="de">Luftfahrt, Bahninfrastruktur, Medizintechnik, Laborautomatisierung, Motorsport. Die 3D-Modelle lassen sich mit Maus oder Finger drehen.</span><span class="en">Aviation, rail infrastructure, medical technology, laboratory automation, motorsport. Drag the 3D models with your mouse or finger to rotate them.</span></p>
     </div>
@@ -284,7 +334,7 @@ dialog#pdf iframe{width:100%;height:calc(100% - 54px);border:0;background:#fff}
 <section id="projekte">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="eyebrow"><span class="de">Projekte</span><span class="en">Projects</span></p>
+      <p class="eyebrow"><span class="de">02 — Projekte</span><span class="en">02 — Projects</span></p>
       <h2><span class="de">Eigene Projekte.</span><span class="en">My projects.</span></h2>
       <p><span class="de">Ein eigenes Produkt vom Konzept bis zur Serie, dazu drei Arbeiten aus dem Studium.</span><span class="en">A product of my own from concept to series production, plus three academic projects.</span></p>
     </div>
@@ -316,7 +366,7 @@ dialog#pdf iframe{width:100%;height:calc(100% - 54px);border:0;background:#fff}
 <section id="ausbildung">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="eyebrow"><span class="de">Ausbildung</span><span class="en">Education</span></p>
+      <p class="eyebrow"><span class="de">03 — Ausbildung</span><span class="en">03 — Education</span></p>
       <h2>HAW Hamburg.</h2>
     </div>
     <div class="edu">
@@ -338,7 +388,7 @@ dialog#pdf iframe{width:100%;height:calc(100% - 54px);border:0;background:#fff}
 <section id="skills">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="eyebrow"><span class="de">Fachkompetenzen und Tools</span><span class="en">Skills and Tools</span></p>
+      <p class="eyebrow"><span class="de">04 — Fachkompetenzen und Tools</span><span class="en">04 — Skills and Tools</span></p>
       <h2><span class="de">Methoden und Werkzeuge.</span><span class="en">Methods and tools.</span></h2>
     </div>
     <div class="skills">
@@ -371,25 +421,25 @@ dialog#pdf iframe{width:100%;height:calc(100% - 54px);border:0;background:#fff}
 <section id="dokumente">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="eyebrow"><span class="de">Dokumente</span><span class="en">Documents</span></p>
+      <p class="eyebrow"><span class="de">05 — Dokumente</span><span class="en">05 — Documents</span></p>
       <h2><span class="de">Zum Nachlesen.</span><span class="en">For the details.</span></h2>
       <p><span class="de">Alle Unterlagen als PDF, direkt auf der Seite ansehen oder herunterladen.</span><span class="en">All documents as PDF, to view right here or download.</span></p>
     </div>
     <div class="docs">
       <a class="doc reveal" href="docs/Jones_Rahimi_Lebenslauf.pdf" target="_blank" rel="noopener" data-pdf="Lebenslauf (Deutsch)">
-        <b><span class="de">Lebenslauf</span><span class="en">CV (German)</span></b><span><span class="de">Deutsch · 2 Seiten</span><span class="en">German · 2 pages</span></span><em><span class="de">Ansehen</span><span class="en">View</span> →</em></a>
+        <b><span class="de">Lebenslauf</span><span class="en">CV (German)</span></b><span><span class="de">Deutsch · 2 Seiten</span><span class="en">German · 2 pages</span></span><em><span class="de">Ansehen</span><span class="en">View</span> ↗</em></a>
       <a class="doc reveal" href="docs/Jones_Rahimi_CV_English.pdf" target="_blank" rel="noopener" data-pdf="CV (English)">
-        <b><span class="de">CV</span><span class="en">CV (English)</span></b><span>English</span><em><span class="de">Ansehen</span><span class="en">View</span> →</em></a>
+        <b><span class="de">CV</span><span class="en">CV (English)</span></b><span>English</span><em><span class="de">Ansehen</span><span class="en">View</span> ↗</em></a>
       <a class="doc reveal" href="docs/Zeugnisse_Zertifikate.pdf" target="_blank" rel="noopener" data-pdf="Zeugnisse und Zertifikate">
-        <b><span class="de">Zeugnisse und Zertifikate</span><span class="en">References and certificates</span></b><span><span class="de">Arbeitszeugnis und Zertifikate</span><span class="en">Employer reference and certificates (in German)</span></span><em><span class="de">Ansehen</span><span class="en">View</span> →</em></a>
+        <b><span class="de">Zeugnisse und Zertifikate</span><span class="en">References and certificates</span></b><span><span class="de">Arbeitszeugnis und Zertifikate</span><span class="en">Employer reference and certificates (in German)</span></span><em><span class="de">Ansehen</span><span class="en">View</span> ↗</em></a>
     </div>
   </div>
 </section>
 
 <section class="contact" id="kontakt">
   <div class="wrap reveal">
-    <p class="eyebrow"><span class="de">Kontakt</span><span class="en">Contact</span></p>
-    <h2><span class="de">Lassen Sie uns<br>sprechen.</span><span class="en">Let’s talk.</span></h2>
+    <p class="eyebrow"><span class="de">06 — Kontakt</span><span class="en">06 — Contact</span></p>
+    <h2><span class="de">Lassen Sie<br>uns sprechen</span><span class="en">Let’s<br>talk</span></h2>
     <p><span class="de">Verfügbar ab 1. Februar 2027 für Positionen in Prozessoptimierung, Produktionstechnik und Operational Excellence. Standort Hamburg.</span><span class="en">Available from 1 February 2027 for roles in process optimization, production engineering and operational excellence. Based in Hamburg.</span></p>
     <div class="hero-actions">
       <a class="btn primary" href="mailto:jonesrahimi1@hotmail.com"><span class="de">E-Mail schreiben</span><span class="en">Send an email</span></a>
